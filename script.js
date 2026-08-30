@@ -12,6 +12,7 @@ const btns = document.querySelectorAll('.btn');
 const res = document.querySelector('#result');
 const pscore = document.querySelector('#p-score');
 const cscore = document.querySelector('#c-score');
+const choice = document.querySelector('#choice');
 
 function playRound(e){
     // reset result box
@@ -32,9 +33,11 @@ function playRound(e){
     }
     else console.log("Draw!");
 
+    // display scores and choice in each round
+    choice.textContent = "Player chose " + human + " ,Computer chose " + computer;
     pscore.textContent = "Player: " + humanScore;
     cscore.textContent = "Computer: " + computerScore;
-    
+
     if (humanScore == 5){
         res.textContent = "Player wins!";
         humanScore = 0;
