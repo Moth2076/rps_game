@@ -12,6 +12,9 @@ const btns = document.querySelectorAll('.btn');
 const res = document.querySelector('#result');
 
 function playRound(e){
+    // reset result box
+    res.textContent = "";
+    
     const btn = e.currentTarget;
     const human = btn.textContent.trim();
     const computer = getComputerChoice();
