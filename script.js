@@ -5,13 +5,10 @@ function getComputerChoice(){
     else if (n == 1) return "paper";
     return "scissors";
 }
-
-function getHumanChoice(){
-    return prompt("Your choice? ").toLowerCase();
-}
-
 let computerScore = 0;
 let humanScore = 0;
+
+const btns = document.querySelectorAll('.btn');
 
 function playRound(){
     const human = getHumanChoice();
