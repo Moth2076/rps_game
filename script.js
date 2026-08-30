@@ -10,15 +10,17 @@ let humanScore = 0;
 
 const btns = document.querySelectorAll('.btn');
 const res = document.querySelector('#result');
+const pscore = document.querySelector('#p-score');
+const cscore = document.querySelector('#c-score');
 
 function playRound(e){
     // reset result box
     res.textContent = "";
-    
+
     const btn = e.currentTarget;
     const human = btn.textContent.trim();
     const computer = getComputerChoice();
-  
+    
     // human win conditions
     if ((human === "rock" && computer === "scissors") || (human === "paper" && computer === "rock") || (human === "scissors" && computer === "paper")){
         humanScore++;
@@ -30,6 +32,9 @@ function playRound(e){
     }
     else console.log("Draw!");
 
+    pscore.textContent = "Player: " + humanScore;
+    cscore.textContent = "Computer: " + computerScore;
+    
     if (humanScore == 5){
         res.textContent = "Player wins!";
         humanScore = 0;
