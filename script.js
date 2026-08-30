@@ -29,6 +29,7 @@ function playRound(){
     else console.log("Draw!");
 }
 
+/*
 function playGame(){
     for (let i = 0; i < 5; i++){
         playRound();
@@ -38,3 +39,4 @@ function playGame(){
     else if (computerScore > humanScore) console.log("You lost! Score: " + humanScore + " / 5");
     else console.log("Its a draw");
 }
+*/
