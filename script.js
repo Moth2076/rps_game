@@ -9,8 +9,10 @@ let computerScore = 0;
 let humanScore = 0;
 
 const btns = document.querySelectorAll('.btn');
+const res = document.querySelector('#res');
 
-function playRound(btn){
+function playRound(e){
+    const btn = e.currentTarget;
     const human = btn.textContent;
     const computer = getComputerChoice();
 
@@ -24,6 +26,17 @@ function playRound(btn){
         console.log(computer + " beats " + human);
     }
     else console.log("Draw!");
+
+    if (humanScore == 5){
+        res.textContent = "Player wins!";
+        humanScore = 0;
+        computerScore = 0;
+    }
+    if (computerScore == 5){
+        res.textContent = "Computer wins!";
+        humanScore = 0;
+        computerScore = 0;
+    }
 }
 
 btns.forEach((btn) => {
