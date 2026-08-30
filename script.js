@@ -10,8 +10,8 @@ let humanScore = 0;
 
 const btns = document.querySelectorAll('.btn');
 
-function playRound(){
-    const human = getHumanChoice();
+function playRound(btn){
+    const human = btn.textContent;
     const computer = getComputerChoice();
 
     // human win conditions
@@ -26,6 +26,9 @@ function playRound(){
     else console.log("Draw!");
 }
 
+btns.forEach((btn) => {
+    btn.addEventListener('click', playRound)
+});
 /*
 function playGame(){
     for (let i = 0; i < 5; i++){
